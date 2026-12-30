@@ -29,7 +29,11 @@ app.post('/notes', async (req, res) => {
 
 app.get ('/notes', async (req, res) => {
 
-    const data = await notemodel.find();   // get all data in form of array .  
+    // const data = await notemodel.find();    // get all data in form of array .  
+
+    const data = await notemodel.findone({
+        title: "Software Developer"
+    });    
 
 res.status(200).json({
     message: "Data retrieved successfully",

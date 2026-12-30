@@ -8,7 +8,7 @@ const app = express();
 app.use(express.json());  
 
 
-app.get('/notes', async (req, res) => {
+app.post('/notes', async (req, res) => {
 
     const data = req.body;
 

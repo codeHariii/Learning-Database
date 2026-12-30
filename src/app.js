@@ -29,7 +29,8 @@ app.post('/notes', async (req, res) => {
 
 app.get ('/notes', async (req, res) => {
 
-    const data = await notemodel.findOne({"title": "Software Developer"});
+   // const data = await notemodel.findOne({"title": "Software Developer"});
+   const data = await notemodel.find();
 
     res.status(200).json({
         message: "Data retrieved successfully",
@@ -39,6 +40,38 @@ app.get ('/notes', async (req, res) => {
 });
 
 
+app.delete('/notes/:id', async (req,res)=>{
+   
+    const id = req.params.id;
+
+await notemodel.findByIdAndDelete(
+           _id=id
+);
+
+
+    res.status(200).json({
+        message: "Data deleted successfully"
+    }); 
+
+
+})
+
+
+app.patch('/notes/:id', async (req,res)=>{
+
+    const description = req.body.description;
+
+    const id = req.params.id;
+
+    await notemodel.findByIdAndUpdate(
+        {_id:id},
+        {description: description}
+    );
+
+    res.status(200).json({
+        message: "Data updated successfully"
+    });
+});
 
 module.exports = app;
 
